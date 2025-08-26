@@ -29,8 +29,7 @@ EXTENSIONS=(
 
 # Main SDXL models
 CHECKPOINT_MODELS=(
-    "https://civitai.com/api/download/models/782002"  # Juggernaut-XL
-    "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/main/sd_xl_base_1.0.safetensors"
+    "https://civitai.com/api/download/models/1759168"
 )
 
 # LoRA models
@@ -52,7 +51,9 @@ DAT_MODELS=(
 
 UNET_MODELS=()
 VAE_MODELS=()
-ESRGAN_MODELS=()
+ESRGAN_MODELS=(
+    "https://huggingface.co/uwg/upscaler/resolve/main/ESRGAN/4x_NMKD-Siax_200k.pth"
+)
 
 ### DO NOT EDIT BELOW HERE UNLESS YOU KNOW WHAT YOU ARE DOING ###
 
@@ -67,6 +68,7 @@ function provisioning_start() {
     mkdir -p "${A1111_DIR}/models/Lora"
     mkdir -p "${A1111_DIR}/models/ControlNet"
     mkdir -p "${A1111_DIR}/models/DAT"
+    mkdir -p "${A1111_DIR}/models/ESRGAN"
     
     # Download models
     provisioning_get_files \
@@ -84,6 +86,10 @@ function provisioning_start() {
     provisioning_get_files \
         "${A1111_DIR}/models/DAT" \
         "${DAT_MODELS[@]}"
+    
+    provisioning_get_files \
+        "${A1111_DIR}/models/ESRGAN" \
+        "${ESRGAN_MODELS[@]}"
     
     # Avoid git errors because we run as root but files are owned by 'user'
     export GIT_CONFIG_GLOBAL=/tmp/temporary-git-config
